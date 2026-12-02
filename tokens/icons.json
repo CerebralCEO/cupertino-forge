@@ -381,6 +381,76 @@
       "lucide": "Tag",
       "phosphor": "Tag",
       "cupertino": "tag"
+    },
+    "books.vertical": {
+      "lucide": "LibraryBig",
+      "phosphor": "Books",
+      "cupertino": "book"
+    },
+    "book.closed": {
+      "lucide": "Book",
+      "phosphor": "Book",
+      "cupertino": "book"
+    },
+    "arrow.up.right.square": {
+      "lucide": "SquareArrowOutUpRight",
+      "phosphor": "ArrowSquareOut",
+      "cupertino": "arrow_up_right_square"
+    },
+    "pause.circle": {
+      "lucide": "CirclePause",
+      "phosphor": "PauseCircle",
+      "cupertino": "pause_circle"
+    },
+    "checkmark.circle": {
+      "lucide": "CircleCheck",
+      "phosphor": "CheckCircle",
+      "cupertino": "checkmark_circle"
+    },
+    "externaldrive": {
+      "lucide": "HardDrive",
+      "phosphor": "HardDrive",
+      "cupertino": "tray_full"
+    },
+    "shippingbox": {
+      "lucide": "Package",
+      "phosphor": "Package",
+      "cupertino": "cube_box"
+    },
+    "textformat": {
+      "lucide": "Type",
+      "phosphor": "TextAa",
+      "cupertino": "textformat"
+    },
+    "paintpalette": {
+      "lucide": "Palette",
+      "phosphor": "Palette",
+      "cupertino": "paintbrush"
+    },
+    "capsule": {
+      "lucide": "Pill",
+      "phosphor": "Pill",
+      "cupertino": "capsule"
+    },
+    "square.on.circle": {
+      "lucide": "Shapes",
+      "phosphor": "Shapes",
+      "cupertino": "square_on_circle"
+    },
+    "square.stack.3d.up": {
+      "lucide": "Layers",
+      "phosphor": "Stack",
+      "cupertino": "square_stack_3d_up"
+    },
+    "drop": {
+      "lucide": "Droplet",
+      "phosphor": "Drop",
+      "cupertino": "drop"
+    },
+    "wind": {
+      "lucide": "Wind",
+      "phosphor": "Wind",
+      "cupertino": "wind"
     }
   },
   "$source": "Apple SF Symbols HIG + estimated Lucide/Phosphor/CupertinoIcons cross-mapping",

@@ -2,6 +2,11 @@
 
 All notable changes to `cupertino-forge` are documented in this file.
 
+## v2.2.2 — 2026-12-03 (SiteArk icon map additions)
+
+- **Added 14 SF Symbol mappings to `tokens/icons.json :: map`** (icon map only; no other token, rule or primitive changed): `books.vertical` (LibraryBig / Books / book), `book.closed` (Book / Book / book), `arrow.up.right.square` (SquareArrowOutUpRight / ArrowSquareOut / arrow_up_right_square), `pause.circle` (CirclePause / PauseCircle / pause_circle), `checkmark.circle` (CircleCheck / CheckCircle / checkmark_circle), `externaldrive` (HardDrive / HardDrive / tray_full, CupertinoIcons has no drive glyph), `shippingbox` (Package / Package / cube_box), `textformat` (Type / TextAa / textformat), `paintpalette` (Palette / Palette / paintbrush), `capsule` (Pill / Pill / capsule), `square.on.circle` (Shapes / Shapes / square_on_circle), `square.stack.3d.up` (Layers / Stack / square_stack_3d_up), `drop` (Droplet / Drop / drop), `wind` (Wind / Wind / wind). Order: lucide-react 1.86.0 / @phosphor-icons/react 2.1.10 / Flutter SDK CupertinoIcons; every name verified to exist in the installed package or SDK source.
+- `folder.badge` was not added: SF Symbols has no bare `folder.badge` (only `folder.badge.plus` and similar); Reveal in Explorer uses the existing `folder` mapping, like Finder Show in Enclosing Folder.
+
 ## v2.2.1 — 2026-11-27 (Phase 8C: Fixed 26pt TextField, Kit iOS Menu Geometry, 3-Engine Keyboard UX & macOS Dark Contrast Parity)
 
 - **Corrected `tokens/shape.json :: radiusIOS.textFieldRounded` (`"capsule"` → `26` fixed, `needs-device-verification`):** Both single-line `_Text-Field-Background` (`5469:8386`, `160×52`, `cr=26`) and multi-line `Text-Field-2` (`12616:832`, `272×104`, `cr=26`) use a fixed `26pt` corner radius (auto-clamping to a capsule at heights `<= 52pt` while staying `26pt` rounded-rect on multi-line fields). Removed `9999px` / `StadiumBorder()` from `build-tokens.mjs` and `CfTextField` (now `26px` CSS & `RoundedRectangleBorder(26)` Dart); `SearchField` remains `capsule` (`44/48pt`).
