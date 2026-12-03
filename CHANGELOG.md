@@ -2,6 +2,11 @@
 
 All notable changes to `cupertino-forge` are documented in this file.
 
+## v2.2.4 — 2026-12-03 (SiteArk: link text color, outline indent)
+
+- **`tokens/color.json :: linkText`** (`light #0066CC`, `dark #2997FF`, estimated; SiteArk R35) → CSS `--cf-link-text` on every platform, Tailwind `text-link-text`. For links in running text (document and reader bodies): `link` (system blue) measures 3.52:1 on white at body size, `linkText` 5.57:1. Accent, buttons, selection, toggles and progress stay system blue.
+- **`tokens/layout.json :: macos.outline.indentPerLevel`** (`16`, estimated; SiteArk R37) → CSS `--cf-outline-indent` (macOS block). Outline rows offset their content by `indent × (level − 1)`, the row keeps `sidebar.rowInset` as its own padding (NSOutlineView model).
+
 ## v2.2.3 — 2026-12-03 (SiteArk Reader: overlay scroller, readable width, icons)
 
 - **macOS overlay scroller in `skills/apple-web/assets/styles/cupertino.base.css` (SiteArk R30):** WebView2 and WKWebView now draw the `::-webkit-scrollbar` parts: no arrow buttons, transparent track and corner, capsule knob with a transparent inset border that narrows on hover and while dragging (knob 6 at rest, 8 on hover, track 12, minimum length 24). The standard `scrollbar-width` / `scrollbar-color` pair is kept only under `@supports not selector(::-webkit-scrollbar)` (Firefox), because in Chromium 121+ it replaces the custom parts with the system scrollbar and its arrows.

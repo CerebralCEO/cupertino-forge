@@ -418,6 +418,11 @@
       "minWidth": 240,
       "defaultWidth": 280
     },
+    "outline": {
+      "$class": "estimated",
+      "$source": "SiteArk Prompt 07 addendum (2026-12-03, R37): outline (NSOutlineView) indentation per level, as in Finder and Xcode sidebars. components-macos/content.md OutlineView already gives 16 per level [estimate]; Apple publishes no number. The indent offsets the row content like NSOutlineView offsets the cell frame; the row keeps sidebar.rowInset as its own leading padding. 16 is on the spacing scale.",
+      "indentPerLevel": 16
+    },
     "readableContentWidth": {
       "$class": "estimated",
       "$source": "SiteArk Prompt 07 (2026-12-03, R31): line length for long-form reading (a Reader or document column). Apple publishes no number; UIKit readableContentGuide measures 672pt at the default text size, used here for the macOS document column. On the 8 grid.",

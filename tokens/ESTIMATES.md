@@ -37,6 +37,8 @@ These token entries carry `$class: "estimated"` (not published numerically by Ap
 | `layout.json` | `macos` | `{ windowMinimum: [...], titlebarHeight: 32, toolbarHeight: 52, toolbarHeightCompact: 38, ... }` | `estimated` | estimated (menuBar 24pt & splitView divider 1pt official HIG) |
 | `layout.json` | `macos.trafficLights` | `{ diameter: 14, gap: 9, leadingInset: 16, centerYFromTop: 26, ... }` | `estimated` | estimate macOS 26 and 27 |
 | `layout.json` | `macos.sidebar` | `{ minWidth: 180, defaultWidth: 220, maxWidth: 320, rowHeight: 32, ... }` | `estimated` | estimate; macOS 27 sidebars are edge to edge, not floating |
+| `color.json` | `linkText` | `{ light: #0066CC, dark: #2997FF }` | `estimated` | SiteArk R35: link color of Apple's web documentation, observed; 5.57:1 on white |
+| `layout.json` | `macos.outline` | `{ indentPerLevel: 16 }` | `estimated` | SiteArk R37: NSOutlineView indent per level (content.md OutlineView 16); Apple publishes no number |
 | `layout.json` | `macos.readableContentWidth` | `{ width: 672 }` | `estimated` | SiteArk Prompt 07 (R31): UIKit readableContentGuide measures 672pt at the default text size; Apple publishes no macOS number |
 | `layout.json` | `macos.scroller` | `{ trackWidth: 12, knobInset: 3, knobInsetHover: 2, minKnobLength: 24 }` | `estimated` | SiteArk Prompt 07 (R30): NSScroller overlay style, measured by eye; Apple publishes no numbers |
 | `layout.json` | `zIndex` | `{ content: 0, scrollEdge: 10, bars: 20, floatingButton: 30, ... }` | `estimated` | estimated |

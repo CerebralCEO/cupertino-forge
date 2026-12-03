@@ -759,6 +759,15 @@
       }
     }
   },
+  "linkText": {
+    "$usage": "Inline text links inside long-form content (document or reader body) on bg. Small body text needs 4.5:1 and system blue light (#0088FF) measures 3.52:1 on white, so running-text links use this darker blue of the same family. Accent stays system blue for buttons, selection, toggles and progress.",
+    "light": "#0066CC",
+    "dark": "#2997FF",
+    "$contrast": "light #0066CC on #FFFFFF 5.57:1; dark #2997FF on #000000 6.96:1",
+    "$source": "SiteArk Prompt 07 addendum (2026-12-03, R35): the link color Apple's own web documentation uses (developer.apple.com, apple.com: #0066CC light, #2997FF dark), observed, not from a kit",
+    "$class": "estimated",
+    "$platform": "All"
+  },
   "accent": {
     "$usage": "Default accent is system blue. A brand accent may replace it but must define light, dark, lightHC, darkHC and pass 4.5:1 for text on background, 3:1 for glyphs.",
     "default": "system.blue",

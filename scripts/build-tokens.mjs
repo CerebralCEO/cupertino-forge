@@ -105,6 +105,8 @@ sem.ios.placeholder = color.labelIOS.placeholder;
 sem.macos.placeholder = color.labelMacOS.tertiary;
 sem.ios.link = color.labelIOS.link;
 sem.macos.link = { light: color.system.blue.light, dark: color.system.blue.dark };
+// v2.2.4 (R35): running-text links in documents need 4.5:1; the accent stays system blue.
+if (color.linkText) sem.shared['link-text'] = { light: color.linkText.light, dark: color.linkText.dark };
 ['primary', 'secondary', 'tertiary', 'quaternary'].forEach((k, i) => {
   sem.ios[`label-glass${i ? '-' + (i + 1) : ''}`] = color.labelOnGlassIOS[k];
   sem.macos[`label-glass${i ? '-' + (i + 1) : ''}`] = color.labelVibrantMacOS[k];
@@ -281,6 +283,8 @@ function buildCSS() {
     put('control-medium', `${cs.regular}px`);
     put('alert-w', '260px');
     // v2.2.3 (R31): document reading column; (R30): macOS overlay scroller metrics.
+    // v2.2.4 (R37): outline indentation per level.
+    if (layout.macos.outline) put('outline-indent', `${layout.macos.outline.indentPerLevel}px`);
     if (layout.macos.readableContentWidth) put('readable-w', `${layout.macos.readableContentWidth.width}px`);
     if (layout.macos.scroller) {
       const sc = layout.macos.scroller;
