@@ -2,6 +2,14 @@
 
 All notable changes to `cupertino-forge` are documented in this file.
 
+## v2.2.3 — 2026-12-03 (SiteArk Reader: overlay scroller, readable width, icons)
+
+- **macOS overlay scroller in `skills/apple-web/assets/styles/cupertino.base.css` (SiteArk R30):** WebView2 and WKWebView now draw the `::-webkit-scrollbar` parts: no arrow buttons, transparent track and corner, capsule knob with a transparent inset border that narrows on hover and while dragging (knob 6 at rest, 8 on hover, track 12, minimum length 24). The standard `scrollbar-width` / `scrollbar-color` pair is kept only under `@supports not selector(::-webkit-scrollbar)` (Firefox), because in Chromium 121+ it replaces the custom parts with the system scrollbar and its arrows.
+- **`tokens/layout.json :: macos.scroller`** (`trackWidth 12`, `knobInset 3`, `knobInsetHover 2`, `minKnobLength 24`, estimated) → CSS `--cf-scroller-w`, `--cf-scroller-inset`, `--cf-scroller-inset-hover`, `--cf-scroller-min` (macOS block).
+- **`tokens/layout.json :: macos.readableContentWidth`** (`width 672`, estimated from UIKit `readableContentGuide` at the default text size; SiteArk R31) → CSS `--cf-readable-w`. For document and reader columns.
+- **Icon map:** `arrow.up.right` (ArrowUpRight / ArrowUpRight / arrow_up_right), `play.rectangle` (SquarePlay / PlayCircle / play_rectangle), `lightbulb` (Lightbulb / Lightbulb / lightbulb), `exclamationmark.octagon` (OctagonAlert / WarningOctagon / exclamationmark_octagon), `doc.on.doc` (Copy / Copy / doc_on_doc), `arrow.up.to.line` (ArrowUpToLine / ArrowLineUp / arrow_up_to_line). Names verified in lucide-react 1.86.0, @phosphor-icons/react 2.1.10 and the Flutter 3.50.1 SDK CupertinoIcons source.
+- Mono font: no change, `--cf-font-mono` (typography.json) already exists.
+
 ## v2.2.2 — 2026-12-03 (SiteArk icon map additions)
 
 - **Added 14 SF Symbol mappings to `tokens/icons.json :: map`** (icon map only; no other token, rule or primitive changed): `books.vertical` (LibraryBig / Books / book), `book.closed` (Book / Book / book), `arrow.up.right.square` (SquareArrowOutUpRight / ArrowSquareOut / arrow_up_right_square), `pause.circle` (CirclePause / PauseCircle / pause_circle), `checkmark.circle` (CircleCheck / CheckCircle / checkmark_circle), `externaldrive` (HardDrive / HardDrive / tray_full, CupertinoIcons has no drive glyph), `shippingbox` (Package / Package / cube_box), `textformat` (Type / TextAa / textformat), `paintpalette` (Palette / Palette / paintbrush), `capsule` (Pill / Pill / capsule), `square.on.circle` (Shapes / Shapes / square_on_circle), `square.stack.3d.up` (Layers / Stack / square_stack_3d_up), `drop` (Droplet / Drop / drop), `wind` (Wind / Wind / wind). Order: lucide-react 1.86.0 / @phosphor-icons/react 2.1.10 / Flutter SDK CupertinoIcons; every name verified to exist in the installed package or SDK source.

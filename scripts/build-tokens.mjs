@@ -280,6 +280,13 @@ function buildCSS() {
     for (const s of ['mini', 'small', 'regular', 'large', 'extraLarge']) put(`control-${kebab(s)}`, `${cs[s]}px`);
     put('control-medium', `${cs.regular}px`);
     put('alert-w', '260px');
+    // v2.2.3 (R31): document reading column; (R30): macOS overlay scroller metrics.
+    if (layout.macos.readableContentWidth) put('readable-w', `${layout.macos.readableContentWidth.width}px`);
+    if (layout.macos.scroller) {
+      const sc = layout.macos.scroller;
+      put('scroller-w', `${sc.trackWidth}px`); put('scroller-inset', `${sc.knobInset}px`);
+      put('scroller-inset-hover', `${sc.knobInsetHover}px`); put('scroller-min', `${sc.minKnobLength}px`);
+    }
   };
   block(':root[data-cf-platform="macos"]', () => { mode(sem.macos, 'light'); macTypo(); });
   block(':root[data-cf-platform="macos"][data-theme="dark"]', () => mode(sem.macos, 'dark'));

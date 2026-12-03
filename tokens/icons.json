@@ -451,6 +451,36 @@
       "lucide": "Wind",
       "phosphor": "Wind",
       "cupertino": "wind"
+    },
+    "arrow.up.right": {
+      "lucide": "ArrowUpRight",
+      "phosphor": "ArrowUpRight",
+      "cupertino": "arrow_up_right"
+    },
+    "play.rectangle": {
+      "lucide": "SquarePlay",
+      "phosphor": "PlayCircle",
+      "cupertino": "play_rectangle"
+    },
+    "lightbulb": {
+      "lucide": "Lightbulb",
+      "phosphor": "Lightbulb",
+      "cupertino": "lightbulb"
+    },
+    "exclamationmark.octagon": {
+      "lucide": "OctagonAlert",
+      "phosphor": "WarningOctagon",
+      "cupertino": "exclamationmark_octagon"
+    },
+    "doc.on.doc": {
+      "lucide": "Copy",
+      "phosphor": "Copy",
+      "cupertino": "doc_on_doc"
+    },
+    "arrow.up.to.line": {
+      "lucide": "ArrowUpToLine",
+      "phosphor": "ArrowLineUp",
+      "cupertino": "arrow_up_to_line"
     }
   },
   "$source": "Apple SF Symbols HIG + estimated Lucide/Phosphor/CupertinoIcons cross-mapping",

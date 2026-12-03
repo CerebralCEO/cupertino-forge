@@ -4,7 +4,7 @@
 
 These token entries carry `$class: "estimated"` (not published numerically by Apple HIG or Sketch token exports), `$class: "inferred/community"` (community SPI benchmarks kept out of primary official/kit tokens per merge Rule 1), or `$status: "needs-device-verification"`. List relevant items in the Compliance Report (`Values marked estimate`).
 
-## 1. Estimated Tokens (67 groups/entries)
+## 1. Estimated Tokens (69 groups/entries)
 
 | Token File | Path | Sample Value | Class | Source Note |
 |---|---|---|---|---|
@@ -37,6 +37,8 @@ These token entries carry `$class: "estimated"` (not published numerically by Ap
 | `layout.json` | `macos` | `{ windowMinimum: [...], titlebarHeight: 32, toolbarHeight: 52, toolbarHeightCompact: 38, ... }` | `estimated` | estimated (menuBar 24pt & splitView divider 1pt official HIG) |
 | `layout.json` | `macos.trafficLights` | `{ diameter: 14, gap: 9, leadingInset: 16, centerYFromTop: 26, ... }` | `estimated` | estimate macOS 26 and 27 |
 | `layout.json` | `macos.sidebar` | `{ minWidth: 180, defaultWidth: 220, maxWidth: 320, rowHeight: 32, ... }` | `estimated` | estimate; macOS 27 sidebars are edge to edge, not floating |
+| `layout.json` | `macos.readableContentWidth` | `{ width: 672 }` | `estimated` | SiteArk Prompt 07 (R31): UIKit readableContentGuide measures 672pt at the default text size; Apple publishes no macOS number |
+| `layout.json` | `macos.scroller` | `{ trackWidth: 12, knobInset: 3, knobInsetHover: 2, minKnobLength: 24 }` | `estimated` | SiteArk Prompt 07 (R30): NSScroller overlay style, measured by eye; Apple publishes no numbers |
 | `layout.json` | `zIndex` | `{ content: 0, scrollEdge: 10, bars: 20, floatingButton: 30, ... }` | `estimated` | estimated |
 | `materials.json` | `liquidGlass.engine` | `{ blurPx: [...], saturate: 1.8, brightnessLight: 1.05, brightnessDark: 0.9, ... }` | `estimated` | estimated |
 | `materials.json` | `liquidGlass.pressBehavior` | `{ onTouchDown: glass element scales to 1.08 to 1.12 with a spring (response 0.3, damping 0.7) and its highlight brightens; content below shows a soft glow, onRelease: springs back to 1.0, trackpadOrMouse: subdued: scale 1.02, no glow }` | `estimated` | HIG Motion qualitative + estimated numeric scale |

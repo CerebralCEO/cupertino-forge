@@ -87,8 +87,24 @@
   input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
   ::placeholder { color: var(--cf-placeholder); opacity: 1; }
 
-  /* Overlay scrollbars like macOS */
-  :root[data-cf-platform="macos"] * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--cf-label) 25%, transparent) transparent; }
+  /* Overlay scrollbars like macOS (v2.2.3, R30): no arrow buttons, transparent track, thin capsule knob
+     that widens on hover. Chromium/WebKit (WebView2, WKWebView) use the ::-webkit-scrollbar parts; the
+     standard properties would switch those engines back to the system scrollbar with arrows, so they
+     apply only where the pseudo-elements are unsupported (Firefox). Metrics: layout.json macos.scroller. */
+  :root[data-cf-platform="macos"] ::-webkit-scrollbar { width: var(--cf-scroller-w); height: var(--cf-scroller-w); background: transparent; }
+  :root[data-cf-platform="macos"] ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  :root[data-cf-platform="macos"] ::-webkit-scrollbar-track,
+  :root[data-cf-platform="macos"] ::-webkit-scrollbar-corner { background: transparent; }
+  :root[data-cf-platform="macos"] ::-webkit-scrollbar-thumb {
+    min-height: var(--cf-scroller-min); min-width: var(--cf-scroller-min);
+    border: var(--cf-scroller-inset) solid transparent; border-radius: var(--cf-radius-capsule);
+    background-clip: padding-box; background-color: color-mix(in srgb, var(--cf-label) 25%, transparent);
+  }
+  :root[data-cf-platform="macos"] ::-webkit-scrollbar-thumb:hover,
+  :root[data-cf-platform="macos"] ::-webkit-scrollbar-thumb:active { border-width: var(--cf-scroller-inset-hover); background-color: color-mix(in srgb, var(--cf-label) 45%, transparent); }
+  @supports not selector(::-webkit-scrollbar) {
+    :root[data-cf-platform="macos"] * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--cf-label) 25%, transparent) transparent; }
+  }
 }
 
 /* ---------- squircle fallback: CupertinoRoot sets data-cf-squircle="mask" when corner-shape is unsupported ---------- */

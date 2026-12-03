@@ -418,6 +418,19 @@
       "minWidth": 240,
       "defaultWidth": 280
     },
+    "readableContentWidth": {
+      "$class": "estimated",
+      "$source": "SiteArk Prompt 07 (2026-12-03, R31): line length for long-form reading (a Reader or document column). Apple publishes no number; UIKit readableContentGuide measures 672pt at the default text size, used here for the macOS document column. On the 8 grid.",
+      "width": 672
+    },
+    "scroller": {
+      "$class": "estimated",
+      "$source": "SiteArk Prompt 07 (2026-12-03, R30): macOS overlay scroller (NSScroller overlay style): no arrow buttons, transparent track, thin capsule knob that widens on hover. Apple publishes no numbers; knob 6 at rest, 8 on hover inside a 12 track, minimum knob length 24.",
+      "trackWidth": 12,
+      "knobInset": 3,
+      "knobInsetHover": 2,
+      "minKnobLength": 24
+    },
     "controlSizes": {
       "$source": "Apple Figma kit macOS 27, nodes 4348:11337/11331/11313/11319/11321 & 4341:2332, 2026-11-25",
       "$class": "measured",
