@@ -4,6 +4,7 @@ All notable changes to `cupertino-forge` are documented in this file.
 
 ## v2.3.0 — 2026-12-03 (SiteArk: macOS window-modal sheet, circular progress, Alert look)
 
+- **Fix (`MacSheet` focus return):** `useReturnFocus(open)` gives focus back to the element that had it when the sheet opened (`onCloseAutoFocus`). Radix only returns focus to a `Dialog.Trigger`, and a sheet opened from a toolbar item, menu or shortcut has none; focus fell to `body`.
 - **New primitive `MacSheet`** (`skills/apple-web/assets/components/apple/sheet-macos.tsx`, SiteArk R38, K-7): macOS window-modal sheet for components-macos/presentation.md. Slides down from under the toolbar with `spring('sheet')` (Reduced Motion: 200ms crossfade, `transitions.sheetPresent.reducedMotion`), scrim (`dimming.sheetScrim`) over the window below the toolbar, the toolbar and content behind are inert, outside clicks do nothing, `Esc` = Cancel, `Return` = default action (`onDefaultAction`, blocked by `defaultDisabled`), focus trap and focus return (Radix Dialog), title `headline` emphasized, bottom trailing footer. Radius `radiusMacOS.sheet` (16, kit).
 - **`tokens/elevation.json :: levels.sheetMacos`** (measured, kit nodes `121:11423` / `4358:15436`): `0 18px 54px` + `0 0 1px` stack → `--cf-shadow-sheet-macos`, Tailwind `shadow-sheet-macos`. The macOS sheet shadow was only a `$kitReference`; the generic `levels.sheet` (upward, iOS bottom sheet) is unchanged.
 - **`tokens/layout.json :: macos.sheet`** (`width 480`, `minWidth 400`, `maxWidth 600`, estimated) → `--cf-sheet-w` (macOS block).

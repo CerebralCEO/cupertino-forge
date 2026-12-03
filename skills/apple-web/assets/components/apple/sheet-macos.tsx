@@ -24,6 +24,22 @@ export interface MacSheetProps {
 }
 
 /**
+ * Focus goes back to whatever had it when `open` turned true (v2.3.0 fix). Radix returns focus only
+ * to a Dialog.Trigger; a sheet or alert opened from a menu, shortcut or toolbar item has none.
+ * Pass the result to Dialog.Content `onCloseAutoFocus`.
+ */
+export function useReturnFocus(open: boolean) {
+  const opener = React.useRef<HTMLElement | null>(null);
+  React.useLayoutEffect(() => {
+    if (open) opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }, [open]);
+  return (e: Event) => {
+    e.preventDefault();
+    if (opener.current?.isConnected) opener.current.focus();
+  };
+}
+
+/**
  * macOS window-modal sheet (components-macos/presentation.md, v2.3.0, R38).
  * Slides down from under the toolbar (spring 'sheet'), scrim dims the window below the toolbar,
  * the toolbar and everything behind are inert. Radius radiusMacOS.sheet (16, kit), width
@@ -36,6 +52,7 @@ export function MacSheet({ open, onOpenChange, title, footer, onDefaultAction, d
   const fade = { duration: cf.transitions.sheetPresent.reducedMotion.durationMs / 1000 };
   const move = reducedMotion ? fade : spring('sheet');
   const cancel = () => { onCancel?.(); onOpenChange(false); };
+  const returnFocus = useReturnFocus(open);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== 'Enter' || e.defaultPrevented || e.nativeEvent.isComposing) return;
@@ -60,6 +77,7 @@ export function MacSheet({ open, onOpenChange, title, footer, onDefaultAction, d
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onInteractOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => { e.preventDefault(); cancel(); }}
+                onCloseAutoFocus={returnFocus}
                 onKeyDown={onKeyDown}>
                 <motion.div
                   data-cf-elevated data-variant="sheet"
