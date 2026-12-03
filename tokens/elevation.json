@@ -111,6 +111,14 @@
       "$url": "https://developer.apple.com/design/human-interface-guidelines/layout",
       "$platform": "All"
     },
+    "sheetMacos": {
+      "light": "0 18px 54px rgba(0,0,0,0.3), 0 0 1px rgba(0,0,0,0.8)",
+      "dark": "0 18px 54px rgba(0,0,0,0.57), 0 0 1px rgba(0,0,0,0.8)",
+      "$usage": "macOS window-modal sheet (MacSheet) and the macOS Alert panel. The kit's attached-sheet shadow; the iOS-style upward levels.sheet stays for bottom sheets.",
+      "$source": "Apple Figma kit macOS 27 Sheet, nodes 121:11423 (Light) and 4358:15436 (Dark), the measured macosSheet stack in levels.sheet.$kitReference (2026-11-27); promoted to a level in v2.3.0 (SiteArk R38)",
+      "$class": "measured",
+      "$platform": "macOS 27"
+    },
     "popover": {
       "light": "0 8px 32px rgba(0,0,0,0.16), 0 0 0 0.5px rgba(0,0,0,0.12)",
       "dark": "0 8px 32px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255,255,255,0.12)",

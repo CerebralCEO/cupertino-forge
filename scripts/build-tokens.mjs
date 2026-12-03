@@ -286,6 +286,8 @@ function buildCSS() {
     // v2.2.4 (R37): outline indentation per level.
     if (layout.macos.outline) put('outline-indent', `${layout.macos.outline.indentPerLevel}px`);
     if (layout.macos.readableContentWidth) put('readable-w', `${layout.macos.readableContentWidth.width}px`);
+    // v2.3.0 (R38): macOS window-modal sheet width.
+    if (layout.macos.sheet) put('sheet-w', `${layout.macos.sheet.width}px`);
     if (layout.macos.scroller) {
       const sc = layout.macos.scroller;
       put('scroller-w', `${sc.trackWidth}px`); put('scroller-inset', `${sc.knobInset}px`);

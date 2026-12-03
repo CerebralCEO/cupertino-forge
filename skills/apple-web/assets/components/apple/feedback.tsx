@@ -3,6 +3,7 @@ import * as React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/cupertino/cn';
 import { spring } from '@/styles/cupertino/cupertino.tokens';
+import { useCupertino } from './root';
 
 /** System style 8 spoke activity indicator. Show only after 300ms of waiting (use useDelayedFlag). */
 export function ActivityIndicator({ size = 'medium', className, label = 'Loading' }: { size?: 'small' | 'medium' | 'large'; className?: string; label?: string }) {
@@ -70,5 +71,29 @@ export function EmptyState({ icon, title, message, action, className }: EmptySta
       {message && <p className="text-body text-label-2">{message}</p>}
       {action && <div className="mt-3">{action}</div>}
     </div>
+  );
+}
+
+/**
+ * macOS circular determinate progress (v2.3.0): a ring that fills clockwise in the accent color over a
+ * fill-3 track, the look of Safari's Downloads toolbar button. `value` null = indeterminate (the
+ * system ActivityIndicator). Value changes settle with spring('smooth'); Reduced Motion jumps.
+ * Sizes follow the toolbar glyph (16) or a regular control (20).
+ */
+export function ProgressCircle({ value, label, size = 'small', className, children }: { value: number | null; label: string; size?: 'small' | 'medium'; className?: string; children?: React.ReactNode }) {
+  const { reducedMotion } = useCupertino();
+  const px = size === 'small' ? 16 : 20;
+  if (value === null) return <ActivityIndicator size={size} label={label} className={className} />;
+  const v = Math.max(0, Math.min(1, value));
+  return (
+    <span role="progressbar" aria-label={label} aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100}
+      className={cn('relative inline-flex items-center justify-center', className)} style={{ width: px, height: px }}>
+      <svg viewBox="0 0 20 20" width={px} height={px} className="-rotate-90" aria-hidden>
+        <circle cx="10" cy="10" r="8.5" fill="none" strokeWidth="2" className="stroke-fill-3" />
+        <motion.circle cx="10" cy="10" r="8.5" fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-accent"
+          initial={false} animate={{ pathLength: Math.max(v, 0.001) }} transition={reducedMotion ? { duration: 0 } : spring('smooth')} />
+      </svg>
+      {children && <span className="absolute inset-0 flex items-center justify-center">{children}</span>}
+    </span>
   );
 }

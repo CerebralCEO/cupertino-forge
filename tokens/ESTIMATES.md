@@ -4,7 +4,7 @@
 
 These token entries carry `$class: "estimated"` (not published numerically by Apple HIG or Sketch token exports), `$class: "inferred/community"` (community SPI benchmarks kept out of primary official/kit tokens per merge Rule 1), or `$status: "needs-device-verification"`. List relevant items in the Compliance Report (`Values marked estimate`).
 
-## 1. Estimated Tokens (69 groups/entries)
+## 1. Estimated Tokens (72 groups/entries)
 
 | Token File | Path | Sample Value | Class | Source Note |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@ These token entries carry `$class: "estimated"` (not published numerically by Ap
 | `color.json` | `macOSSurfaces.bgGrouped2` | `{ light: #FFFFFF, dark: #262626 }` | `estimated` | estimated |
 | `color.json` | `macOSSurfaces.bgGrouped3` | `{ light: #F5F5F7, dark: #2E2E2E }` | `estimated` | estimated |
 | `color.json` | `macOSSurfaces.separatorOpaque` | `{ light: #D8D8D8, dark: #3A3A3A }` | `estimated` | estimated |
+| `color.json` | `linkText` | `{ light: #0066CC, dark: #2997FF }` | `estimated` | SiteArk Prompt 07 addendum (2026-12-03, R35): the link color Apple's own web documentation uses (developer.apple.com, apple.com: #0066CC light, #2997FF dark), observed, not from a kit |
 | `color.json` | `iosFieldBorder` | `{ light: #000000@0, dark: #000000@0 }` | `estimated` | estimated |
 | `color.json` | `highContrastLabels` | `{ label2: [...], label3: [...], glassBorder: [...], accentContrast: #FFFFFF }` | `estimated` | estimated |
 | `elevation.json` | `levels.knob` | `{ light: 0 3px 8px rgba(0,0,0,0.15), 0 3px 1px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.04), dark: 0 3px 8px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(0,0,0,0.2) }` | `estimated` | estimated |
@@ -37,10 +38,10 @@ These token entries carry `$class: "estimated"` (not published numerically by Ap
 | `layout.json` | `macos` | `{ windowMinimum: [...], titlebarHeight: 32, toolbarHeight: 52, toolbarHeightCompact: 38, ... }` | `estimated` | estimated (menuBar 24pt & splitView divider 1pt official HIG) |
 | `layout.json` | `macos.trafficLights` | `{ diameter: 14, gap: 9, leadingInset: 16, centerYFromTop: 26, ... }` | `estimated` | estimate macOS 26 and 27 |
 | `layout.json` | `macos.sidebar` | `{ minWidth: 180, defaultWidth: 220, maxWidth: 320, rowHeight: 32, ... }` | `estimated` | estimate; macOS 27 sidebars are edge to edge, not floating |
-| `color.json` | `linkText` | `{ light: #0066CC, dark: #2997FF }` | `estimated` | SiteArk R35: link color of Apple's web documentation, observed; 5.57:1 on white |
-| `layout.json` | `macos.outline` | `{ indentPerLevel: 16 }` | `estimated` | SiteArk R37: NSOutlineView indent per level (content.md OutlineView 16); Apple publishes no number |
-| `layout.json` | `macos.readableContentWidth` | `{ width: 672 }` | `estimated` | SiteArk Prompt 07 (R31): UIKit readableContentGuide measures 672pt at the default text size; Apple publishes no macOS number |
-| `layout.json` | `macos.scroller` | `{ trackWidth: 12, knobInset: 3, knobInsetHover: 2, minKnobLength: 24 }` | `estimated` | SiteArk Prompt 07 (R30): NSScroller overlay style, measured by eye; Apple publishes no numbers |
+| `layout.json` | `macos.outline` | `{ indentPerLevel: 16 }` | `estimated` | SiteArk Prompt 07 addendum (2026-12-03, R37): outline (NSOutlineView) indentation per level, as in Finder and Xcode sidebars. components-macos/content.md OutlineView already gives 16 per level [estimate]; Apple publishes no number. The indent offsets the row content like NSOutlineView offsets the cell frame; the row keeps sidebar.rowInset as its own leading padding. 16 is on the spacing scale. |
+| `layout.json` | `macos.sheet` | `{ width: 480, minWidth: 400, maxWidth: 600 }` | `estimated` | SiteArk Prompt 08 (2026-12-03, R38): macOS window-modal sheet width. components-macos/presentation.md gives 400 to 600 [estimate]; Xcode's New Project sheet and Safari's sheets sit near the middle. 480 is on the 8 grid. Padding is the content padding (20), radius radiusMacOS.sheet (16, kit). |
+| `layout.json` | `macos.readableContentWidth` | `{ width: 672 }` | `estimated` | SiteArk Prompt 07 (2026-12-03, R31): line length for long-form reading (a Reader or document column). Apple publishes no number; UIKit readableContentGuide measures 672pt at the default text size, used here for the macOS document column. On the 8 grid. |
+| `layout.json` | `macos.scroller` | `{ trackWidth: 12, knobInset: 3, knobInsetHover: 2, minKnobLength: 24 }` | `estimated` | SiteArk Prompt 07 (2026-12-03, R30): macOS overlay scroller (NSScroller overlay style): no arrow buttons, transparent track, thin capsule knob that widens on hover. Apple publishes no numbers; knob 6 at rest, 8 on hover inside a 12 track, minimum knob length 24. |
 | `layout.json` | `zIndex` | `{ content: 0, scrollEdge: 10, bars: 20, floatingButton: 30, ... }` | `estimated` | estimated |
 | `materials.json` | `liquidGlass.engine` | `{ blurPx: [...], saturate: 1.8, brightnessLight: 1.05, brightnessDark: 0.9, ... }` | `estimated` | estimated |
 | `materials.json` | `liquidGlass.pressBehavior` | `{ onTouchDown: glass element scales to 1.08 to 1.12 with a spring (response 0.3, damping 0.7) and its highlight brightens; content below shows a soft glow, onRelease: springs back to 1.0, trackpadOrMouse: subdued: scale 1.02, no glow }` | `estimated` | HIG Motion qualitative + estimated numeric scale |

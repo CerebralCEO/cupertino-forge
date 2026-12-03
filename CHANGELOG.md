@@ -2,6 +2,16 @@
 
 All notable changes to `cupertino-forge` are documented in this file.
 
+## v2.3.0 — 2026-12-03 (SiteArk: macOS window-modal sheet, circular progress, Alert look)
+
+- **New primitive `MacSheet`** (`skills/apple-web/assets/components/apple/sheet-macos.tsx`, SiteArk R38, K-7): macOS window-modal sheet for components-macos/presentation.md. Slides down from under the toolbar with `spring('sheet')` (Reduced Motion: 200ms crossfade, `transitions.sheetPresent.reducedMotion`), scrim (`dimming.sheetScrim`) over the window below the toolbar, the toolbar and content behind are inert, outside clicks do nothing, `Esc` = Cancel, `Return` = default action (`onDefaultAction`, blocked by `defaultDisabled`), focus trap and focus return (Radix Dialog), title `headline` emphasized, bottom trailing footer. Radius `radiusMacOS.sheet` (16, kit).
+- **`tokens/elevation.json :: levels.sheetMacos`** (measured, kit nodes `121:11423` / `4358:15436`): `0 18px 54px` + `0 0 1px` stack → `--cf-shadow-sheet-macos`, Tailwind `shadow-sheet-macos`. The macOS sheet shadow was only a `$kitReference`; the generic `levels.sheet` (upward, iOS bottom sheet) is unchanged.
+- **`tokens/layout.json :: macos.sheet`** (`width 480`, `minWidth 400`, `maxWidth 600`, estimated) → `--cf-sheet-w` (macOS block).
+- **`cupertino.base.css`: `.cf-glass[data-variant="sheet"]`**: large glass with the kit sheet shadow, used by `MacSheet` and the macOS `Alert`.
+- **`Alert` (K-23):** on macOS it now matches the sheet: scrim starts below the toolbar (window-modal), `data-variant="sheet"` glass, bold title (`emphasized`), scrim and panel use `spring('sheet')` / `spring('popover')` with the Reduce Motion crossfade token (the hand-typed `0.15s` fades are gone), `Esc` runs the Cancel action. Upstreamed SiteArk patch 03: `AlertAction.keepOpen`, `busy` (ActivityIndicator in the button), `disabled`.
+- **`ProgressCircle`** (`feedback.tsx`): circular determinate progress ring (accent over `fill-3`, 16 or 20), the Safari Downloads toolbar look; `value: null` falls back to the system `ActivityIndicator`. Value changes use `spring('smooth')`.
+- **Icon map:** `play.circle` (CirclePlay / PlayCircle / play_circle), `xmark.circle` (CircleX / XCircle / xmark_circle), `exclamationmark.circle` (CircleAlert / WarningCircle / exclamationmark_circle). Names verified in lucide-react, @phosphor-icons/react and the Flutter SDK CupertinoIcons source.
+
 ## v2.2.4 — 2026-12-03 (SiteArk: link text color, outline indent)
 
 - **`tokens/color.json :: linkText`** (`light #0066CC`, `dark #2997FF`, estimated; SiteArk R35) → CSS `--cf-link-text` on every platform, Tailwind `text-link-text`. For links in running text (document and reader bodies): `link` (system blue) measures 3.52:1 on white at body size, `linkText` 5.57:1. Accent, buttons, selection, toggles and progress stay system blue.

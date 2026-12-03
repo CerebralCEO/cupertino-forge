@@ -3,11 +3,17 @@ import * as React from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/cupertino/cn';
-import { spring } from '@/styles/cupertino/cupertino.tokens';
+import { cf, spring } from '@/styles/cupertino/cupertino.tokens';
 import { haptic } from '@/lib/cupertino/haptics';
 import { useCupertino } from './root';
+import { ActivityIndicator } from './feedback';
 
-export interface AlertAction { label: string; role?: 'cancel' | 'destructive' | 'default'; onPress?: () => void }
+/*
+ * v2.3.0: `keepOpen` (the caller closes the Alert itself, e.g. after an async delete), `busy` (small
+ * ActivityIndicator in the button) and `disabled` (while busy), from SiteArk patch 03. macOS look
+ * matches MacSheet (K-23): window-modal below the toolbar, sheet glass with the kit shadow, bold title.
+ */
+export interface AlertAction { label: string; role?: 'cancel' | 'destructive' | 'default'; onPress?: () => void; keepOpen?: boolean; busy?: boolean; disabled?: boolean }
 export interface AlertProps { open: boolean; onOpenChange: (o: boolean) => void; title: string; message?: string; actions: AlertAction[]; icon?: React.ReactNode }
 
 /**
@@ -16,8 +22,14 @@ export interface AlertProps { open: boolean; onOpenChange: (o: boolean) => void;
  * Never use for success messages. Button labels are verbs, never Yes or No.
  */
 export function Alert({ open, onOpenChange, title, message, actions, icon }: AlertProps) {
-  const { platform } = useCupertino();
+  const { platform, reducedMotion } = useCupertino();
   const mac = platform === 'macos';
+  const fade = { duration: cf.transitions.sheetPresent.reducedMotion.durationMs / 1000 };
+  const run = (a: AlertAction | undefined) => {
+    if (!a || a.disabled) return;
+    a.onPress?.();
+    if (!a.keepOpen) onOpenChange(false);
+  };
   const prevFocusRef = React.useRef<HTMLElement | null>(null);
   const wasOpenRef = React.useRef(false);
   React.useEffect(() => {
@@ -40,32 +52,36 @@ export function Alert({ open, onOpenChange, title, message, actions, icon }: Ale
         {open && (
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild forceMount>
-              <motion.div className="fixed inset-0 z-[60] bg-scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} />
+              {/* macOS: window-modal like MacSheet, the toolbar stays visible above the scrim. */}
+              <motion.div className={cn('fixed inset-x-0 bottom-0 z-[60] bg-scrim', mac ? 'top-[var(--cf-bar-height)]' : 'top-0')}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={reducedMotion ? fade : spring('sheet')} />
             </Dialog.Overlay>
             <Dialog.Content asChild forceMount role="alertdialog"
-              onKeyDown={(e) => { if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) { const d = actions.find((a) => a.role === 'default'); if (d) { d.onPress?.(); onOpenChange(false); } } }}>
+              onEscapeKeyDown={(e) => { const c = actions.find((a) => a.role === 'cancel'); if (c) { e.preventDefault(); run(c); } }}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); run(actions.find((a) => a.role === 'default')); } }}>
               <motion.div
-                data-cf-elevated data-variant="large"
-                initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                transition={spring('popover')}
+                data-cf-elevated data-variant={mac ? 'sheet' : 'large'}
+                initial={{ opacity: 0, scale: reducedMotion ? 1 : 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: fade }}
+                transition={reducedMotion ? fade : spring('popover')}
                 className={cn('cf-glass squircle fixed left-1/2 top-1/2 z-[60] flex w-[var(--cf-alert-w)] -translate-x-1/2 -translate-y-1/2 flex-col p-xl text-center outline-none rounded-alert',
                   mac ? 'gap-md' : 'gap-lg')}
               >
                 {mac && icon && <div className="mx-auto size-16">{icon}</div>}
                 <div className="flex flex-col gap-1">
-                  <Dialog.Title className="text-headline text-label">{title}</Dialog.Title>
+                  <Dialog.Title className={cn('text-headline text-label', mac && 'emphasized')}>{title}</Dialog.Title>
                   {message && <Dialog.Description className={cn(mac ? 'text-body' : 'text-footnote', 'text-label-2')}>{message}</Dialog.Description>}
                 </div>
                 <div className={cn('flex gap-sm', stacked ? 'flex-col' : 'flex-row')}>
                   {ordered.map((a) => (
                     <button key={a.label} type="button"
                       autoFocus={a.role === 'default'}
-                      onClick={() => { a.onPress?.(); onOpenChange(false); }}
+                      disabled={a.disabled}
+                      onClick={() => run(a)}
                       className={cn('cf-press flex flex-1 items-center justify-center rounded-capsule text-body outline-none focus-visible:focus-ring',
                         mac ? 'h-[var(--cf-control-large)]' : 'h-12',
                         a.role === 'default' ? 'bg-accent text-accent-contrast emphasized' : 'bg-fill-3',
-                        a.role === 'destructive' ? 'text-red emphasized' : a.role !== 'default' && 'text-label')}
-                    >{a.label}</button>
+                        a.role === 'destructive' ? 'text-red emphasized' : a.role !== 'default' && 'text-label', 'disabled:opacity-40')}
+                    >{a.busy ? <ActivityIndicator size="small" label={a.label} /> : a.label}</button>
                   ))}
                 </div>
               </motion.div>

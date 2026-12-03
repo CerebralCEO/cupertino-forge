@@ -58,10 +58,11 @@ Read `apple-design-core` first. This skill tells you HOW to implement on the web
 | controls.tsx | Toggle, Slider, SegmentedControl, Stepper |
 | fields.tsx | TextField, SearchField |
 | sheet.tsx | Sheet (detents medium, large) |
+| sheet-macos.tsx | MacSheet (macOS window-modal sheet, v2.3.0) |
 | alert.tsx | Alert, ConfirmationDialog |
 | menu.tsx | Menu, MenuItem, MenuSection, ContextMenu |
 | popover.tsx | Popover |
-| feedback.tsx | ActivityIndicator, ProgressBar, Hud, EmptyState |
+| feedback.tsx | ActivityIndicator, ProgressBar, ProgressCircle (v2.3.0), Hud, EmptyState |
 | mac.tsx | MacWindow, TrafficLights, MacToolbar, MacSidebar, MacSidebarSection, MacSidebarRow, MacButton, Checkbox, MacTextField, Tooltip, MacTable |
 
 Read `references/components-web.md` for props and usage examples before using a primitive for the first time.

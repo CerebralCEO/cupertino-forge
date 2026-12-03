@@ -467,6 +467,21 @@
       "phosphor": "Lightbulb",
       "cupertino": "lightbulb"
     },
+    "play.circle": {
+      "lucide": "CirclePlay",
+      "phosphor": "PlayCircle",
+      "cupertino": "play_circle"
+    },
+    "xmark.circle": {
+      "lucide": "CircleX",
+      "phosphor": "XCircle",
+      "cupertino": "xmark_circle"
+    },
+    "exclamationmark.circle": {
+      "lucide": "CircleAlert",
+      "phosphor": "WarningCircle",
+      "cupertino": "exclamationmark_circle"
+    },
     "exclamationmark.octagon": {
       "lucide": "OctagonAlert",
       "phosphor": "WarningOctagon",

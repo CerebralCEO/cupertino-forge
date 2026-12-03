@@ -423,6 +423,13 @@
       "$source": "SiteArk Prompt 07 addendum (2026-12-03, R37): outline (NSOutlineView) indentation per level, as in Finder and Xcode sidebars. components-macos/content.md OutlineView already gives 16 per level [estimate]; Apple publishes no number. The indent offsets the row content like NSOutlineView offsets the cell frame; the row keeps sidebar.rowInset as its own leading padding. 16 is on the spacing scale.",
       "indentPerLevel": 16
     },
+    "sheet": {
+      "$class": "estimated",
+      "$source": "SiteArk Prompt 08 (2026-12-03, R38): macOS window-modal sheet width. components-macos/presentation.md gives 400 to 600 [estimate]; Xcode's New Project sheet and Safari's sheets sit near the middle. 480 is on the 8 grid. Padding is the content padding (20), radius radiusMacOS.sheet (16, kit).",
+      "width": 480,
+      "minWidth": 400,
+      "maxWidth": 600
+    },
     "readableContentWidth": {
       "$class": "estimated",
       "$source": "SiteArk Prompt 07 (2026-12-03, R31): line length for long-form reading (a Reader or document column). Apple publishes no number; UIKit readableContentGuide measures 672pt at the default text size, used here for the macOS document column. On the 8 grid.",

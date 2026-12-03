@@ -127,6 +127,8 @@
 }
 .cf-glass[data-variant="clear"] { background: var(--cf-glass-clear-bg); -webkit-backdrop-filter: var(--cf-glass-clear-filter); backdrop-filter: var(--cf-glass-clear-filter); box-shadow: var(--cf-glass-clear-shadow); }
 .cf-glass[data-variant="large"] { background: var(--cf-glass-large-bg); -webkit-backdrop-filter: var(--cf-glass-large-filter); backdrop-filter: var(--cf-glass-large-filter); box-shadow: var(--cf-glass-shadow); }
+/* v2.3.0 (R38): macOS window-modal sheet and Alert panel: large glass with the kit sheet shadow. */
+.cf-glass[data-variant="sheet"] { background: var(--cf-glass-large-bg); -webkit-backdrop-filter: var(--cf-glass-large-filter); backdrop-filter: var(--cf-glass-large-filter); box-shadow: var(--cf-shadow-sheet-macos); }
 .cf-glass[data-variant="menu"] { background: var(--cf-glass-menu-bg); -webkit-backdrop-filter: var(--cf-glass-menu-filter); backdrop-filter: var(--cf-glass-menu-filter); box-shadow: var(--cf-glass-menu-shadow); }
 .cf-glass[data-variant="tinted"] {
   background: color-mix(in srgb, var(--cf-accent) 90%, transparent);
