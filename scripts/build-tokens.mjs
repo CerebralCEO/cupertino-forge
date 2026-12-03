@@ -587,6 +587,7 @@ function buildJSON() {
       separatorIOS: color.separatorIOS,
       macOSSurfaces: color.macOSSurfaces,
       selection: color.selection,
+      linkText: color.linkText,
       focusRing: color.focusRing,
       dimming: color.dimming,
       highContrastLabels: color.highContrastLabels,
