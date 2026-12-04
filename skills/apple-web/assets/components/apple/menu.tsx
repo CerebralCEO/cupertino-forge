@@ -23,7 +23,7 @@ export function Menu({ trigger, children, align = 'end' }: { trigger: React.Reac
   );
 }
 
-const MenuPanel = React.forwardRef<HTMLDivElement, { children: React.ReactNode }>(function MenuPanel({ children, ...rest }, ref) {
+const MenuPanel = React.forwardRef<HTMLDivElement, { children: React.ReactNode; style?: React.CSSProperties }>(function MenuPanel({ children, style, ...rest }, ref) {
   const { platform } = useCupertino();
   const mac = platform === 'macos';
   return (
@@ -34,7 +34,8 @@ const MenuPanel = React.forwardRef<HTMLDivElement, { children: React.ReactNode }
       initial={mac ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={mac ? { duration: 0.1 } : spring('popover')}
-      style={{ transformOrigin: 'var(--radix-dropdown-menu-content-transform-origin, var(--radix-context-menu-content-transform-origin))' }}
+      // v2.3.1: keep Radix's own style (pointer-events: auto under a modal menu); replacing it made items unclickable by mouse.
+      style={{ ...style, transformOrigin: 'var(--radix-dropdown-menu-content-transform-origin, var(--radix-context-menu-content-transform-origin))' }}
       className={cn('cf-glass squircle z-40 overflow-hidden outline-none', mac ? 'min-w-[var(--cf-menu-min-w)] rounded-menu p-[var(--cf-menu-pad)]' : 'w-[var(--cf-menu-ios-w)] rounded-menu py-[var(--cf-menu-ios-pad-y)] px-[var(--cf-menu-ios-pad-x)]')}
     >
       {children}
@@ -42,7 +43,7 @@ const MenuPanel = React.forwardRef<HTMLDivElement, { children: React.ReactNode }
   );
 });
 
-export interface MenuItemProps { label: string; icon?: React.ReactNode; shortcut?: string; destructive?: boolean; checked?: boolean; disabled?: boolean; onSelect?: () => void }
+export interface MenuItemProps { label: string; icon?: React.ReactNode; /** v2.3.1: ContextMenu draws a hairline group separator instead of a row. */ separator?: boolean; shortcut?: string; destructive?: boolean; checked?: boolean; disabled?: boolean; onSelect?: () => void }
 
 export function MenuItem({ label, icon, shortcut, destructive, checked, disabled, onSelect }: MenuItemProps) {
   const { platform } = useCupertino();
@@ -92,7 +93,9 @@ export function ContextMenu({ children, items }: { children: React.ReactNode; it
       <CM.Portal>
         <CM.Content asChild>
           <MenuPanel>
-            {items.map((it) => (
+            {items.map((it, i) => it.separator ? (
+              <CM.Separator key={`sep-${i}`} className="mx-[var(--cf-menu-ios-sep-inset)] my-2.5 h-[var(--cf-hairline)] bg-separator [:root[data-cf-platform=macos]_&]:mx-2.5 [:root[data-cf-platform=macos]_&]:my-1" />
+            ) : (
               <CM.Item key={it.label} disabled={it.disabled} onSelect={() => it.onSelect?.()}
                 className={cn('flex h-[var(--cf-menu-ios-row-h)] select-none items-center gap-1.5 rounded-capsule pl-[var(--cf-menu-ios-row-pad-l)] pr-[var(--cf-menu-ios-row-pad-r)] text-body outline-none data-[highlighted]:bg-fill-4 [:root[data-cf-platform=macos]_&]:h-6 [:root[data-cf-platform=macos]_&]:rounded-menu-item-highlight [:root[data-cf-platform=macos]_&]:px-2.5 [:root[data-cf-platform=macos]_&]:data-[highlighted]:bg-accent [:root[data-cf-platform=macos]_&]:data-[highlighted]:text-white',
                   it.destructive ? 'text-red' : 'text-label')}>

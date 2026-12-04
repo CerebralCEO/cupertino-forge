@@ -2,6 +2,11 @@
 
 All notable changes to `cupertino-forge` are documented in this file.
 
+## v2.3.1 — 2026-12-04 (SiteArk: menu items clickable, context menu separators)
+
+- **Fix (`menu.tsx` `MenuPanel`):** the panel set its own `style` after spreading Radix's props, so Radix's content style was lost. Under a modal menu (`ContextMenu`, `Menu`) Radix puts `pointer-events: none` on `body` and `pointer-events: auto` on the content; without it a mouse click on an item fell through and nothing ran (keyboard Enter still worked). The panel now merges Radix's style with its transform origin.
+- **`MenuItemProps.separator`:** a `ContextMenu` item with `separator: true` draws a hairline group separator (the `MenuSection` separator metrics) instead of a row, so context menus can group items like Finder's.
+
 ## v2.3.0 — 2026-12-03 (SiteArk: macOS window-modal sheet, circular progress, Alert look)
 
 - **Fix (`MacSheet` focus return):** `useReturnFocus(open)` gives focus back to the element that had it when the sheet opened (`onCloseAutoFocus`). Radix only returns focus to a `Dialog.Trigger`, and a sheet opened from a toolbar item, menu or shortcut has none; focus fell to `body`.
