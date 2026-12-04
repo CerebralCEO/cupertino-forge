@@ -768,6 +768,15 @@
     "$class": "estimated",
     "$platform": "All"
   },
+  "errorText": {
+    "$usage": "Small red text: inline validation and error messages under a field, a Failed status label. System red light (#FF383C) measures 3.57:1 on white and about 3.2:1 on sheet glass, under the 4.5:1 small text needs. Use this darker red of the same family for text; system red stays for glyphs, destructive button labels and tints.",
+    "light": "#D70015",
+    "dark": "#FF6165",
+    "$contrast": "light #D70015 on #FFFFFF 5.38:1, on #F2F2F7 4.83:1, on #ECECEC 4.56:1; dark #FF6165 (system.red.darkHC) on #000000 7.0:1",
+    "$source": "SiteArk Prompt 09 (2026-12-04, R52): light = Apple's increased-contrast system red of iOS 13 to 18 (UIColor.systemRed accessibility light, rgb 215 0 21), observed, not in the 27 kit; dark = system.red.darkHC (kit)",
+    "$class": "estimated",
+    "$platform": "All"
+  },
   "accent": {
     "$usage": "Default accent is system blue. A brand accent may replace it but must define light, dark, lightHC, darkHC and pass 4.5:1 for text on background, 3:1 for glyphs.",
     "default": "system.blue",

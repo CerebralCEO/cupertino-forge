@@ -128,10 +128,11 @@ export const MacButton = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAtt
   function MacButton({ variant = 'bordered', size = 'regular', className, ...rest }, ref) {
     return (
       <button ref={ref}
-        className={cn('inline-flex min-w-[var(--cf-mac-btn-min-w)] items-center justify-center gap-1.5 rounded-capsule px-2.5 outline-none focus-visible:focus-ring disabled:opacity-40',
+        className={cn('inline-flex min-w-[var(--cf-mac-btn-min-w)] items-center justify-center gap-1.5 rounded-capsule px-2.5 outline-none focus-visible:focus-ring disabled:opacity-40 aria-disabled:opacity-40',
           size === 'small' ? 'h-[var(--cf-control-small)] text-subheadline' : size === 'large' ? 'h-[var(--cf-control-large)] text-body' : 'h-[var(--cf-control-regular)] text-body',
           variant === 'bordered' && 'bg-control text-label active:bg-control-pressed',
-          variant === 'default' && 'bg-accent text-accent-contrast active:brightness-90',
+          // A disabled default button loses its accent, like AppKit: bordered bezel, tertiary label (also aria-disabled, for a button that explains why in a Tooltip).
+          variant === 'default' && 'bg-accent text-accent-contrast active:brightness-90 disabled:bg-control disabled:text-label-3 disabled:opacity-100 aria-disabled:bg-control aria-disabled:text-label-3 aria-disabled:opacity-100 aria-disabled:active:brightness-100',
           variant === 'destructive' && 'bg-control text-red active:bg-control-pressed',
           variant === 'plain' && 'min-w-0 bg-transparent px-1 text-accent active:opacity-50',
           className)}

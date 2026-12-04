@@ -2,6 +2,11 @@
 
 All notable changes to `cupertino-forge` are documented in this file.
 
+## v2.3.2 — 2026-12-04 (SiteArk: readable error text, macOS disabled default button)
+
+- **`tokens/color.json :: errorText`** (R52, estimated): `#D70015` light (Apple's increased-contrast system red before the 27 kit), `#FF6165` dark (`system.red.darkHC`) → `--cf-error-text`, Tailwind `text-error-text`. System red light measures 3.57:1 on white, under the 4.5:1 small text needs; inline validation and error messages use `errorText`, glyphs and destructive labels keep system red. Resolved JSON includes it (G5 palette).
+- **`MacButton` `variant="default"` disabled (K-29):** loses its accent like AppKit (bordered bezel `bg-control`, `text-label-3`) instead of a 40% accent capsule that read as enabled. `aria-disabled` (a button that explains why in a Tooltip) gets the same look and every variant dims with `aria-disabled` like `disabled`.
+
 ## v2.3.1 — 2026-12-04 (SiteArk: menu items clickable, context menu separators)
 
 - **Fix (`menu.tsx` `MenuPanel`):** the panel set its own `style` after spreading Radix's props, so Radix's content style was lost. Under a modal menu (`ContextMenu`, `Menu`) Radix puts `pointer-events: none` on `body` and `pointer-events: auto` on the content; without it a mouse click on an item fell through and nothing ran (keyboard Enter still worked). The panel now merges Radix's style with its transform origin.

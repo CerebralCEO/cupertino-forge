@@ -1,4 +1,4 @@
-# cupertino-forge (v2.3.1)
+# cupertino-forge (v2.3.2)
 
 **Apple iOS 27 & macOS 27 (Liquid Glass) Design System for Claude Code, Google Antigravity, and Cross-IDE Agentic Workflows.**
 

@@ -107,6 +107,8 @@ sem.ios.link = color.labelIOS.link;
 sem.macos.link = { light: color.system.blue.light, dark: color.system.blue.dark };
 // v2.2.4 (R35): running-text links in documents need 4.5:1; the accent stays system blue.
 if (color.linkText) sem.shared['link-text'] = { light: color.linkText.light, dark: color.linkText.dark };
+// v2.3.2 (R52): small red text (validation, error messages) needs 4.5:1; system red stays for glyphs.
+if (color.errorText) sem.shared['error-text'] = { light: color.errorText.light, dark: color.errorText.dark };
 ['primary', 'secondary', 'tertiary', 'quaternary'].forEach((k, i) => {
   sem.ios[`label-glass${i ? '-' + (i + 1) : ''}`] = color.labelOnGlassIOS[k];
   sem.macos[`label-glass${i ? '-' + (i + 1) : ''}`] = color.labelVibrantMacOS[k];
@@ -590,6 +592,7 @@ function buildJSON() {
       macOSSurfaces: color.macOSSurfaces,
       selection: color.selection,
       linkText: color.linkText,
+      errorText: color.errorText,
       focusRing: color.focusRing,
       dimming: color.dimming,
       highContrastLabels: color.highContrastLabels,
