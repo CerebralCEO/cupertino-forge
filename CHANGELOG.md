@@ -2,6 +2,12 @@
 
 All notable changes to `cupertino-forge` are documented in this file.
 
+## v2.3.3 — 2026-12-05 (SiteArk: macOS text field bezel and single focus ring)
+
+- **macOS `TextField` bezel (K-43):** the kit's `inputFieldBorder` (black 5%) disappeared on a white grouped row; the field hairline now uses `--cf-separator` (the kit separator, 29%), so the field reads like AppKit's bezel.
+- **One ring, not two:** the input's own global `:focus-visible` shadow drew a second box inside the wrapper's `focus-within` ring. The input drops it (`focus-visible:shadow-none`); the wrapper ring is the only focus indicator.
+- **Invalid state:** `aria-invalid="true"` on the input turns the one hairline red (1px `--cf-red`), and the focus ring red while focused, instead of stacking an accent ring on a red border.
+
 ## v2.3.2 — 2026-12-04 (SiteArk: readable error text, macOS disabled default button)
 
 - **`tokens/color.json :: errorText`** (R52, estimated): `#D70015` light (Apple's increased-contrast system red before the 27 kit), `#FF6165` dark (`system.red.darkHC`) → `--cf-error-text`, Tailwind `text-error-text`. System red light measures 3.57:1 on white, under the 4.5:1 small text needs; inline validation and error messages use `errorText`, glyphs and destructive labels keep system red. Resolved JSON includes it (G5 palette).

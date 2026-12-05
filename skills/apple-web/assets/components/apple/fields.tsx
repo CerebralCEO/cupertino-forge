@@ -24,14 +24,17 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(func
       {mac && label && <label htmlFor={id} className="mb-1 block text-body text-label">{label}</label>}
       <div className={cn('relative flex items-center',
         inList ? 'min-h-[var(--cf-row-min-h)] px-lg' :
-        mac ? 'squircle h-[var(--cf-control-regular)] rounded-text-field bg-field px-1.5 shadow-[0_0_0_0.5px_var(--cf-field-border)] focus-within:focus-ring' :
+        // v2.3.3: the kit's 0.05 field border vanished on a white grouped row, so the bezel uses the separator
+        // hairline; the wrapper draws the only ring (the input's own :focus-visible shadow made a second box),
+        // and aria-invalid turns that one ring red.
+        mac ? 'squircle h-[var(--cf-control-regular)] rounded-text-field bg-field px-1.5 shadow-[0_0_0_0.5px_var(--cf-separator)] focus-within:focus-ring has-[[aria-invalid=true]]:shadow-[0_0_0_1px_var(--cf-red)] has-[[aria-invalid=true]]:focus-within:shadow-[0_0_0_1px_var(--cf-red),0_0_0_3.5px_color-mix(in_srgb,var(--cf-red)_25%,transparent)]' :
               'squircle h-11 rounded-text-field-rounded bg-fill-3 px-lg')}>
         <input
           id={id} ref={ref} value={value} onChange={onChange}
           aria-label={!mac || !label ? label : undefined}
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-err` : undefined}
-          className={cn('w-full min-w-0 bg-transparent text-label outline-none placeholder:text-placeholder', mac ? 'text-body' : 'text-body', className)}
+          className={cn('w-full min-w-0 bg-transparent text-label outline-none placeholder:text-placeholder focus-visible:shadow-none', mac ? 'text-body' : 'text-body', className)}
           {...rest}
         />
         {showClear && (
